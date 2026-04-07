@@ -104,7 +104,7 @@
   }
 }
 
-/* Noise texture filter */
+/* Noise texture - lightweight repeating dot grain, GPU-friendly */
 .noise-overlay {
   position: relative;
 }
@@ -113,8 +113,9 @@
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.03;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.12) 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: 0.18;
   pointer-events: none;
   z-index: 1;
 }
@@ -239,6 +240,18 @@
   opacity: 1;
   transform: translateY(0);
   filter: blur(0);
+}
+
+/* Hero grid drift — GPU-composited, off the main thread */
+@keyframes grid-drift {
+  0%   { transform: translate(0, 0); }
+  50%  { transform: translate(40px, 40px); }
+  100% { transform: translate(0, 0); }
+}
+
+.hero-grid-drift {
+  animation: grid-drift 60s linear infinite;
+  will-change: transform;
 }
 
 /* Custom scrollbar */

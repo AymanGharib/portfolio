@@ -18,19 +18,10 @@ export function Hero() {
       id="about"
       className="relative min-h-screen flex items-center justify-center overflow-hidden blueprint-grid noise-overlay"
     >
-      {/* Animated grid background */}
+      {/* Animated grid background — CSS animation, GPU composited */}
       <div className="absolute inset-0 overflow-hidden">
-        <m.div
-          animate={{
-            x: [0, 40, 0],
-            y: [0, 40, 0],
-          }}
-          transition={{
-            duration: 60,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          className="absolute -inset-40"
+        <div
+          className="absolute -inset-40 hero-grid-drift"
           style={{
             backgroundImage: "linear-gradient(rgba(201, 169, 110, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(201, 169, 110, 0.05) 1px, transparent 1px)",
             backgroundSize: "80px 80px",
