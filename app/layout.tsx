@@ -25,7 +25,7 @@ const courier = Courier_Prime({
 
 export const metadata: Metadata = {
   title: 'Ayman Gharib | DevOps & Cloud Engineer',
-  description: 'AWS-certified DevOps and Cloud Infrastructure Engineer specializing in AI/ML pipelines, cloud-native microservices, and scalable infrastructure across AWS, Azure, and GCP.',
+  description: 'AWS, Azure, Terraform & GitHub certified DevOps and Cloud Infrastructure Engineer specializing in AI agents, cloud-native microservices, and scalable infrastructure.',
   keywords: ['DevOps', 'Cloud Engineer', 'AWS', 'Azure', 'GCP', 'Terraform', 'Kubernetes', 'AI/ML', 'Infrastructure'],
   authors: [{ name: 'Ayman Gharib' }],
   openGraph: {

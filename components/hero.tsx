@@ -87,7 +87,7 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="font-sans text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-12 text-muted-foreground"
         >
-          AWS-certified engineer building AI agents with Claude SDK and MCP, deploying cloud-native microservices, and engineering scalable infrastructure across AWS, Azure, and GCP.
+          AWS · Azure · Terraform · GitHub certified engineer building AI agents with Claude SDK and MCP, deploying cloud-native microservices, and engineering scalable infrastructure across AWS, Azure, and GCP.
         </m.p>
 
         {/* CTA Buttons */}
