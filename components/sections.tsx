@@ -1,6 +1,7 @@
 "use client"
 
 import dynamic from "next/dynamic"
+import { CursorTracker } from "@/components/cursor-tracker"
 
 const Experience = dynamic(
   () => import("@/components/experience").then((m) => ({ default: m.Experience })),
@@ -30,6 +31,7 @@ const Footer = dynamic(
 export function Sections() {
   return (
     <>
+      <CursorTracker />
       <Experience />
       <Projects />
       <Certifications />

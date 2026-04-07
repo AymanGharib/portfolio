@@ -1,10 +1,14 @@
 "use client"
 
-import { m } from "framer-motion"
+import { m, useScroll, useTransform } from "framer-motion"
 import { CompassRose } from "./compass-rose"
 import { ArrowDown, Mail } from "lucide-react"
 
 export function Hero() {
+  const { scrollY } = useScroll()
+  // Rotate 1 full turn over 2000px of scroll
+  const compassRotate = useTransform(scrollY, [0, 2000], [0, 360])
+
   const scrollToExperience = () => {
     document.querySelector("#experience")?.scrollIntoView({ behavior: "smooth" })
   }
@@ -29,11 +33,12 @@ export function Hero() {
         />
       </div>
 
-      {/* Large compass rose background */}
+      {/* Large compass rose — fades in, then rotates with scroll */}
       <m.div
-        initial={{ opacity: 0, rotate: -180 }}
-        animate={{ opacity: 0.05, rotate: 0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 0.05 }}
         transition={{ duration: 2, ease: "easeOut" }}
+        style={{ rotate: compassRotate }}
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
       >
         <CompassRose size={600} className="text-foreground" />
