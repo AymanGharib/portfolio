@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/ayman/sd-app/**)",
+      "Read(//c/Users/ayman/Desktop/sd-app/sd-app/**)",
+      "Bash(cat \"C:\\\\Users\\\\ayman\\\\test-repo\\\\docs\"/*)"
+    ]
+  }
+}

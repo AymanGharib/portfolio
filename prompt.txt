@@ -1,0 +1,6 @@
+C:\Users\ayman\Desktop\sd-app\sd-app
+C:\Users\ayman\os-layer
+C:\Users\ayman\test-repo
+https://github.com/AymanGharib/kubeadm-HA-cluster
+https://github.com/AymanGharib/ebank-vfinal
+https://github.com/AymanGharib/eneotheval-servele

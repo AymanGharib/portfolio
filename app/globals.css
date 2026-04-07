@@ -1,0 +1,271 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Cartographic Design System - Parchment Mode */
+  --ink: #1a1208;
+  --parchment: #f4edd8;
+  --aged: #c9a96e;
+  --vermillion: #c0392b;
+  --mist: #e8e0d0;
+  --brass: #b8860b;
+  
+  --background: #f4edd8;
+  --foreground: #1a1208;
+  --card: #e8e0d0;
+  --card-foreground: #1a1208;
+  --popover: #f4edd8;
+  --popover-foreground: #1a1208;
+  --primary: #1a1208;
+  --primary-foreground: #f4edd8;
+  --secondary: #e8e0d0;
+  --secondary-foreground: #1a1208;
+  --muted: #e8e0d0;
+  --muted-foreground: #5c4a2a;
+  --accent: #c0392b;
+  --accent-foreground: #f4edd8;
+  --destructive: #c0392b;
+  --destructive-foreground: #f4edd8;
+  --border: #c9a96e;
+  --input: #e8e0d0;
+  --ring: #c9a96e;
+  --radius: 0.25rem;
+}
+
+.dark {
+  /* Cartographic Design System - Midnight Mode */
+  --background: #0d1117;
+  --foreground: #e8e0d0;
+  --card: #161b22;
+  --card-foreground: #e8e0d0;
+  --popover: #0d1117;
+  --popover-foreground: #e8e0d0;
+  --primary: #b8860b;
+  --primary-foreground: #0d1117;
+  --secondary: #1c2128;
+  --secondary-foreground: #e8e0d0;
+  --muted: #1c2128;
+  --muted-foreground: #8b9298;
+  --accent: #b8860b;
+  --accent-foreground: #0d1117;
+  --destructive: #c0392b;
+  --destructive-foreground: #e8e0d0;
+  --border: #30363d;
+  --input: #1c2128;
+  --ring: #b8860b;
+}
+
+@theme inline {
+  --font-sans: var(--font-fell), Georgia, serif;
+  --font-serif: var(--font-cinzel), 'Times New Roman', serif;
+  --font-mono: var(--font-courier), 'Courier New', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Custom cartographic colors */
+  --color-ink: var(--ink);
+  --color-parchment: var(--parchment);
+  --color-aged: var(--aged);
+  --color-vermillion: var(--vermillion);
+  --color-mist: var(--mist);
+  --color-brass: var(--brass);
+  --color-midnight: #0d1117;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Noise texture filter */
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Blueprint grid background */
+.blueprint-grid {
+  background-image: 
+    linear-gradient(rgba(201, 169, 110, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 169, 110, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .blueprint-grid {
+  background-image: 
+    linear-gradient(rgba(184, 134, 11, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 134, 11, 0.1) 1px, transparent 1px);
+}
+
+/* Red ink underline animation */
+.ink-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.ink-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--vermillion);
+  transition: width 0.3s ease-in-out;
+}
+
+.ink-underline:hover::after {
+  width: 100%;
+}
+
+/* Sepia filter for images */
+.sepia-aged {
+  filter: sepia(20%) contrast(95%) brightness(95%);
+}
+
+/* Dashed border grid */
+.dashed-grid {
+  border: 1px dashed var(--border);
+  background-image: 
+    linear-gradient(45deg, transparent 49%, var(--border) 49%, var(--border) 51%, transparent 51%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+/* Coordinate label style */
+.coord-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* Section label style */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-bottom: 1px dashed var(--border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+/* Wax seal effect */
+.wax-seal {
+  position: relative;
+}
+
+.wax-seal::before {
+  content: '';
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  background: radial-gradient(circle, #c0392b 0%, #922b21 70%, #7b241c 100%);
+  border-radius: 50%;
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Shimmer animation for badges */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-hover:hover {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(184, 134, 11, 0.2) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out;
+}
+
+/* Scroll reveal animation base */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  filter: blur(4px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--aged);
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--vermillion);
+  color: var(--parchment);
+}
+
+.dark ::selection {
+  background-color: var(--brass);
+  color: var(--midnight);
+}
